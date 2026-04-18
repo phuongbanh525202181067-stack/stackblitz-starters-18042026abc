@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>JobSense</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #f0f4f8;
+        color: #111827;
+        font-size: 14px;
+        line-height: 1.5;
+        padding: 20px 16px 48px;
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .hdr {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 13px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .hdr-logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .hdr-name {
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .hdr-sub {
+        font-size: 11px;
+        color: #64748b;
+        margin-top: 2px;
+      }
+      .hdr-count {
+        margin-left: auto;
+        background: #eff6ff;
+        border-radius: 7px;
+        padding: 6px 14px;
+        text-align: center;
+      }
+      .hdr-count-v {
+        font-size: 16px;
+        font-weight: 700;
+        color: #2563eb;
+      }
+      .hdr-count-l {
+        font-size: 10px;
+        color: #64748b;
+        margin-top: 1px;
+      }
+      #loadbar {
+        background: #fefce8;
+        border: 1px solid #fde047;
+        border-radius: 10px;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        color: #713f12;
+      }
+      .spin {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        border: 2px solid #fde047;
+        border-top-color: #f59e0b;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .pw {
+        flex: 1;
+        height: 3px;
+        background: #fde047;
+        border-radius: 2px;
+      }
+      .pf {
+        height: 3px;
+        border-radius: 2px;
+        background: #f59e0b;
+        width: 0%;
+        transition: width 0.3s;
+      }
+      .main {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 12px;
+        align-items: start;
+      }
+      .form-panel {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px;
+      }
+      .fp-title {
+        font-size: 11px;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 11px;
+      }
+      .field {
+        margin-bottom: 9px;
+      }
+      .field label {
+        display: block;
+        font-size: 11px;
+        color: #64748b;
+        margin-bottom: 3px;
+      }
+      .req {
+        color: #ef4444;
+      }
+      input[type='text'],
+      select {
+        width: 100%;
+        padding: 7px 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        font-size: 13px;
+        font-family: inherit;
+        background: #fff;
+        color: #111827;
+        outline: none;
+        transition: border-color 0.15s;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+      input:focus,
+      select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 2px #dbeafe;
+      }
+      select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 9px center;
+        padding-right: 24px;
+      }
+      .time-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+      .btn {
+        width: 100%;
+        padding: 9px;
+        border-radius: 8px;
+        border: none;
+        background: #2563eb;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        margin-top: 8px;
+      }
+      .btn:hover {
+        background: #1d4ed8;
+      }
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn:disabled {
+        background: #e2e8f0;
+        color: #94a3b8;
+        cursor: not-allowed;
+      }
+      hr.sep {
+        border: none;
+        border-top: 1px solid #f1f5f9;
+        margin: 11px 0;
+      }
+      .picks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+      }
+      .pick {
+        font-size: 10px;
+        padding: 2px 7px;
+        border-radius: 5px;
+        border: 1px solid #e2e8f0;
+        background: #f8fafc;
+        color: #475569;
+        cursor: pointer;
+      }
+      .pick:hover {
+        background: #f1f5f9;
+      }
+      .ds {
+        font-size: 10px;
+        color: #64748b;
+        line-height: 1.7;
+      }
+      .ds b {
+        font-weight: 500;
+        color: #374151;
+      }
+      .dot {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        margin-right: 3px;
+        vertical-align: middle;
+      }
+      .empty {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 52px 24px;
+        text-align: center;
+      }
+      .empty-t {
+        font-size: 13px;
+        color: #64748b;
+      }
+      .empty-s {
+        font-size: 11px;
+        color: #94a3b8;
+        margin-top: 4px;
+      }
+      #results {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+          transform: translateY(4px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .fadein {
+        animation: fadein 0.2s ease forwards;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+      .titlebar {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 12px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tb-kw {
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .tb-sub {
+        font-size: 11px;
+        color: #64748b;
+        margin-top: 2px;
+      }
+      .tb-tags {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 4px;
+      }
+      .tb-tag {
+        font-size: 11px;
+        font-weight: 500;
+        padding: 2px 9px;
+        border-radius: 20px;
+        border: 1px solid transparent;
+      }
+      .slabel {
+        font-size: 10px;
+        font-weight: 600;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 8px;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+      }
+      .demand-val {
+        font-size: 22px;
+        font-weight: 700;
+        margin-top: 4px;
+      }
+      .demand-sub {
+        font-size: 11px;
+        color: #64748b;
+        margin-top: 2px;
+      }
+      .gauge-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .gauge-diff {
+        font-size: 20px;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .gauge-hint {
+        font-size: 11px;
+        color: #64748b;
+        margin-top: 3px;
+        line-height: 1.4;
+      }
+      .bar-row {
+        margin-bottom: 7px;
+      }
+      .bar-top {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 3px;
+      }
+      .bar-name {
+        font-size: 11px;
+        color: #374151;
+        text-transform: capitalize;
+      }
+      .bar-val {
+        font-size: 11px;
+        font-weight: 500;
+        color: #111827;
+      }
+      .bar-track {
+        height: 5px;
+        border-radius: 3px;
+        background: #f1f5f9;
+      }
+      .bar-fill {
+        height: 5px;
+        border-radius: 3px;
+        transition: width 0.5s ease;
+      }
+      .footer {
+        font-size: 10px;
+        color: #94a3b8;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding-top: 10px;
+        border-top: 1px solid #e2e8f0;
+      }
+      .trend-highlight {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 8px 12px;
+        border-radius: 8px;
+        margin-top: 8px;
+        background: #f0fdf4;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+      }
+      .trend-highlight.down {
+        background: #fef2f2;
+        color: #991b1b;
+        border-color: #fecaca;
+      }
+      .trend-highlight.neutral {
+        background: #f8fafc;
+        color: #64748b;
+        border-color: #e2e8f0;
+      }
+      .trend-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 12px;
+      }
+      .trend-stat {
+        font-size: 11px;
+        color: #64748b;
+        padding: 8px;
+        border-radius: 6px;
+        background: #f8fafc;
+      }
+      .trend-stat b {
+        display: block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 2px;
+      }
+      .chart-container {
+        margin-top: 12px;
+        overflow-x: auto;
+      }
+      .chart-container svg {
+        width: 100%;
+        height: auto;
+        min-height: 200px;
+      }
+      @media (max-width: 580px) {
+        .main {
+          grid-template-columns: 1fr;
+        }
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+        .trend-stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="hdr">
+        <div class="hdr-logo">J</div>
+        <div>
+          <div class="hdr-name">JobSense — Công cụ dự đoán tuyển dụng</div>
+          <div class="hdr-sub" id="hdr-sub">Đang tải dữ liệu …</div>
+        </div>
+        <div class="hdr-count">
+          <div class="hdr-count-v" id="hdr-n">—</div>
+          <div class="hdr-count-l">Tổng các công việc tuyển dụng</div>
+        </div>
+      </div>
+      <div id="loadbar">
+        <div class="spin"></div>
+        <div style="flex: 1">
+          <span id="load-txt">Đang tải dữ liệu …</span>
+          <div class="pw" style="margin-top: 4px">
+            <div class="pf" id="pf"></div>
+          </div>
+        </div>
+      </div>
+      <div class="main">
+        <div class="form-panel">
+          <div class="fp-title">Thông tin tìm kiếm</div>
+          <div class="field">
+            <label>Vị trí / từ khóa <span class="req">*</span></label>
+            <input
+              type="text"
+              id="kw"
+              placeholder="VD: Sales Manager…"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field">
+            <label>Thời gian phân tích</label>
+            <div class="time-row">
+              <select id="sel-month">
+                <option value="">Tháng</option>
+                <option value="1">Tháng 1</option>
+                <option value="2">Tháng 2</option>
+                <option value="3">Tháng 3</option>
+                <option value="4">Tháng 4</option>
+                <option value="5">Tháng 5</option>
+                <option value="6">Tháng 6</option>
+                <option value="7">Tháng 7</option>
+                <option value="8">Tháng 8</option>
+                <option value="9">Tháng 9</option>
+                <option value="10">Tháng 10</option>
+                <option value="11">Tháng 11</option>
+                <option value="12">Tháng 12</option>
+              </select>
+              <select id="sel-year">
+                <option value="">Năm</option>
+                <option value="2024">2024</option>
+                <option value="2025">2025</option>
+                <option value="2026">2026</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Quốc gia</label>
+            <select id="sel-country">
+              <option value="">— Tất cả —</option>
+              <option value="vietnam">Vietnam</option>
+              <option value="singapore">Singapore</option>
+              <option value="malaysia">Malaysia</option>
+              <option value="thailand">Thailand</option>
+              <option value="indonesia">Indonesia</option>
+              <option value="philippines">Philippines</option>
+            </select>
+          </div>
+          <button class="btn" id="btn" onclick="runPredict()" disabled>
+            Phân tích
+          </button>
+          <hr class="sep" />
+          <div style="font-size: 10px; color: #64748b; margin-bottom: 5px">
+            Thử nhanh:
+          </div>
+          <div class="picks" id="picks"></div>
+          <hr class="sep" />
+          <div class="ds">
+            <b id="ds-n">—</b> Bài viết tuyển dụng <br />
+            VN · PH · MY · SG · TH · ID<br />
+            <span style="margin-top: 3px; display: block">
+              <span class="dot" id="ds-dot" style="background: #f59e0b"></span>
+              <span id="ds-s">Đang tải…</span>
+            </span>
+          </div>
+        </div>
+        <div>
+          <div class="empty" id="empty">
+            <div class="empty-t">
+              Nhập vị trí và nhấn <strong>Phân tích</strong>
+            </div>
+            <div class="empty-s">Kết quả tính từ dữ liệu thực tế</div>
+          </div>
+          <div id="results" style="display: none"></div>
+        </div>
+      </div>
+      <div class="footer">
+        <span
+          >Dữ liệu: Bài viết tuyển dụng trên LinkedIn · Đông Nam Á · 08/2024 –
+          04/2026</span
+        >
+        <span>Khai phá dữ liệu 2026</span>
+      </div>
+    </div>
+    <script>
+      const JSON_URL = 'jobs.json';
+      let ROWS = [];
+      let READY = false;
+
+      // Load JSON data
+      fetch(JSON_URL)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          document.getElementById('load-txt').textContent =
+            'Đang xử lý dữ liệu…';
+          return response.json();
+        })
+        .then((data) => {
+          // Process JSON data
+          let processedCount = 0;
+          for (const row of data) {
+            const d = new Date(row.date_posted || '');
+            if (isNaN(d)) continue;
+
+            const loc = (row.location || '').toLowerCase();
+            let country = '';
+            for (const c of [
+              'vietnam',
+              'singapore',
+              'malaysia',
+              'thailand',
+              'indonesia',
+              'philippines',
+            ]) {
+              if (loc.includes(c)) {
+                country = c;
+                break;
+              }
+            }
+
+            ROWS.push({
+              title: (row.title || '').toLowerCase().trim(),
+              level: (row.job_level || '').toLowerCase().trim(),
+              type: (row.job_type || '').toLowerCase().trim(),
+              country,
+              month: d.getMonth() + 1,
+              year: d.getFullYear(),
+            });
+
+            processedCount++;
+            if (processedCount % 500 === 0) {
+              document.getElementById('load-txt').textContent = `Đọc ${processedCount.toLocaleString()} dòng…`;
+              document.getElementById('pf').style.width =
+                Math.min(95, (processedCount / data.length) * 100) + '%';
+            }
+          }
+
+          // Complete loading
+          READY = true;
+          document.getElementById('loadbar').style.display = 'none';
+          const n = ROWS.length;
+          document.getElementById(
+            'hdr-sub'
+          ).textContent = `${n.toLocaleString()} Bài viết tuyển dụng · Đông Nam Á · 04/2024 – 04/2026`;
+          document.getElementById('hdr-n').textContent = n.toLocaleString();
+          document.getElementById('ds-n').textContent = n.toLocaleString();
+          document.getElementById('ds-dot').style.background = '#10b981';
+          document.getElementById('ds-s').textContent = 'Sẵn sàng phân tích';
+          updateBtn();
+        })
+        .catch((error) => {
+          document.getElementById('loadbar').innerHTML = `<span style="color:#b91c1c">Lỗi tải: ${error.message} — kiểm tra lại đường dẫn file.</span>`;
+        });
+
+      function getCat(t) {
+        if (
+          [
+            'data analyst',
+            'data scientist',
+            'machine learning',
+            'data engineer',
+            'bi analyst',
+            'nlp',
+          ].some((k) => t.includes(k))
+        )
+          return 'Data & Analytics';
+        if (
+          [
+            'engineer',
+            'developer',
+            'devops',
+            'architect',
+            'software',
+            'backend',
+            'frontend',
+            'fullstack',
+          ].some((k) => t.includes(k))
+        )
+          return 'Engineering';
+        if (
+          [
+            'product manager',
+            'product lead',
+            'product owner',
+            'head of product',
+            'cpo',
+          ].some((k) => t.includes(k))
+        )
+          return 'Product';
+        if (
+          [
+            'recruiter',
+            'recruitment',
+            'talent acquisition',
+            'human resource',
+            'hrbp',
+          ].some((k) => t.includes(k))
+        )
+          return 'HR & Talent';
+        if (t.match(/\bhr\b/)) return 'HR & Talent';
+        if (
+          [
+            'accountant',
+            'accounting',
+            'auditor',
+            'cfo',
+            'financial controller',
+            'tax manager',
+          ].some((k) => t.includes(k))
+        )
+          return 'Finance';
+        if (
+          [
+            'marketing',
+            'brand',
+            'seo',
+            'campaign',
+            'paid media',
+            'social media manager',
+            'cmo',
+          ].some((k) => t.includes(k))
+        )
+          return 'Marketing';
+        if (
+          ['logistics', 'supply chain', 'procurement', 'warehouse', 'scm'].some(
+            (k) => t.includes(k)
+          )
+        )
+          return 'Operations';
+        if (t.includes('operation') && !t.includes('sales'))
+          return 'Operations';
+        if (
+          [
+            'customer success',
+            'customer service',
+            'helpdesk',
+            'csm',
+            'client success',
+          ].some((k) => t.includes(k))
+        )
+          return 'Customer Success';
+        if (
+          [
+            'business dev',
+            'business development',
+            'partnership',
+            'bdo',
+            'alliance',
+          ].some((k) => t.includes(k))
+        )
+          return 'Business Dev';
+        if (
+          [
+            'ceo',
+            'coo',
+            'chief',
+            'vp ',
+            'vice president',
+            'country manager',
+            'regional manager',
+            'general manager',
+          ].some((k) => t.includes(k))
+        )
+          return 'Management';
+        if (
+          [
+            'sales',
+            'account exec',
+            'account man',
+            'key account',
+            'bdr',
+            'sdr',
+            'territory',
+            'inside sales',
+          ].some((k) => t.includes(k))
+        )
+          return 'Sales';
+        if (
+          t.includes('manager') ||
+          t.includes('director') ||
+          t.includes('head of')
+        )
+          return 'Management';
+        return 'Other';
+      }
+
+      function runPredict() {
+        if (!READY) return;
+        const kw = document.getElementById('kw').value.trim().toLowerCase();
+        const month = parseInt(document.getElementById('sel-month').value) || 0;
+        const year = parseInt(document.getElementById('sel-year').value) || 0;
+        const country = document.getElementById('sel-country').value;
+        if (!kw) return;
+
+        let pool = ROWS.filter((r) => r.title.includes(kw));
+        if (pool.length === 0) {
+          const words = kw.split(/\s+/).filter((w) => w.length > 2);
+          pool = ROWS.filter((r) => words.some((w) => r.title.includes(w)));
+        }
+        let sub = country ? pool.filter((r) => r.country === country) : pool;
+        if (sub.length < 3) sub = pool;
+        const totalKw = pool.length;
+        const cat = getCat(kw);
+
+        // ── TREND ANALYSIS ──────────────────────────────────────────────
+        const byMY = {};
+        pool.forEach((r) => {
+          const key = `${r.year}-${String(r.month).padStart(2, '0')}`;
+          byMY[key] = (byMY[key] || 0) + 1;
+        });
+
+        const sortedMonths = Object.keys(byMY).sort();
+        const trendData = sortedMonths.map((key) => ({
+          key,
+          count: byMY[key],
+        }));
+
+        const counts = trendData.map((d) => d.count);
+        const avgCount = counts.length
+          ? counts.reduce((a, b) => a + b, 0) / counts.length
+          : 1;
+        const maxCount = Math.max(...counts);
+
+        let momChange = 0,
+          momPercent = 0,
+          trendDirection = 'stable';
+        if (trendData.length >= 2) {
+          const latest = trendData[trendData.length - 1].count;
+          const previous = trendData[trendData.length - 2].count;
+          momChange = latest - previous;
+          momPercent =
+            previous > 0 ? Math.round((momChange / previous) * 100) : 0;
+          if (momPercent > 5) trendDirection = 'up';
+          else if (momPercent < -5) trendDirection = 'down';
+        }
+
+        let totalChange = 0;
+        for (let i = 1; i < counts.length; i++) {
+          totalChange += counts[i] - counts[i - 1];
+        }
+        const avgMonthlyChange =
+          counts.length > 1 ? Math.round(totalChange / (counts.length - 1)) : 0;
+
+        // ── DEMAND (3 levels) ──
+        const demandRaw = (totalKw / ROWS.length) * 100;
+        let demand, demandColor;
+        if (demandRaw >= 8) {
+          demand = 'Cao';
+          demandColor = '#d97706';
+        } else if (demandRaw >= 2) {
+          demand = 'Trung bình';
+          demandColor = '#2563eb';
+        } else {
+          demand = 'Thấp';
+          demandColor = '#64748b';
+        }
+        const demandScore = Math.min(100, Math.round(demandRaw * 4));
+
+        // ── Độ khó ──
+        const n = sub.length || 1;
+        const snrR =
+          sub.filter(
+            (r) => r.level.includes('mid') || r.level.includes('senior')
+          ).length / n;
+        const dirR =
+          sub.filter(
+            (r) => r.level.includes('director') || r.level.includes('executive')
+          ).length / n;
+        let diff = Math.round(12 + snrR * 30 + dirR * 25);
+        if (cat === 'Data & Analytics') diff = Math.min(100, diff + 12);
+        if (cat === 'Engineering') diff = Math.min(100, diff + 8);
+        diff = Math.min(100, Math.max(5, diff));
+        const diffLabel =
+          diff <= 33 ? 'Dễ' : diff <= 66 ? 'Trung bình' : 'Khó';
+        const diffColor =
+          diff <= 33 ? '#16a34a' : diff <= 66 ? '#d97706' : '#dc2626';
+
+        // ── TOP COUNTRIES ──
+        const cCnt = {};
+        pool.forEach((r) => {
+          if (r.country) cCnt[r.country] = (cCnt[r.country] || 0) + 1;
+        });
+        const topCtry = Object.entries(cCnt)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4);
+        const maxCtry = topCtry[0]?.[1] || 1;
+
+        // ── TOP LEVEL ──
+        const lvMap = {
+          'entry level': 'Entry Level',
+          associate: 'Associate',
+          'mid-senior level': 'Mid-Senior',
+          director: 'Director',
+          executive: 'Executive',
+          internship: 'Internship',
+          'not applicable': 'N/A',
+        };
+        const lCnt = {};
+        sub.forEach((r) => {
+          const lv = lvMap[r.level] || r.level || 'N/A';
+          lCnt[lv] = (lCnt[lv] || 0) + 1;
+        });
+        const topLevels = Object.entries(lCnt)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4);
+        const maxLv = topLevels[0]?.[1] || 1;
+
+        // ── TOP TYPE ──
+        const tMap = {
+          fulltime: 'Full-time',
+          contract: 'Contract',
+          internship: 'Internship',
+          parttime: 'Part-time',
+          temporary: 'Temporary',
+          other: 'Other',
+          volunteer: 'Volunteer',
+        };
+        const tCnt = {};
+        sub.forEach((r) => {
+          const tp = tMap[r.type] || r.type || '—';
+          tCnt[tp] = (tCnt[tp] || 0) + 1;
+        });
+        const topTypes = Object.entries(tCnt)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 4);
+        const maxTp = topTypes[0]?.[1] || 1;
+
+        render({
+          kw,
+          cat,
+          totalKw,
+          country,
+          month,
+          year,
+          trendData,
+          avgCount,
+          maxCount,
+          momChange,
+          momPercent,
+          trendDirection,
+          avgMonthlyChange,
+          demand,
+          demandColor,
+          demandScore,
+          diff,
+          diffLabel,
+          diffColor,
+          topCtry,
+          maxCtry,
+          topLevels,
+          maxLv,
+          topTypes,
+          maxTp,
+        });
+      }
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function barRows(entries, max, color) {
+        return entries
+          .map(([name, cnt]) => {
+            const pct = Math.round((cnt / max) * 100);
+            return `<div class="bar-row">
+          <div class="bar-top">
+            <span class="bar-name">${esc(name)}</span>
+            <span class="bar-val">${cnt.toLocaleString()} Công việc </span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+        </div>`;
+          })
+          .join('');
+      }
+
+      function gauge(score, color) {
+        const r = 48,
+          cx = 64,
+          cy = 62;
+        const f = (score / 100) * Math.PI;
+        const ex = cx + r * Math.cos(Math.PI - f),
+          ey = cy - r * Math.sin(f);
+        const la = f > Math.PI / 2 ? 1 : 0;
+        return `<svg width="128" height="72" viewBox="0 0 128 72">
+        <path d="M${cx - r} ${cy} A${r} ${r} 0 0 1 ${
+          cx + r
+        } ${cy}" fill="none" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round"/>
+        <path d="M${
+          cx - r
+        } ${cy} A${r} ${r} 0 ${la} 1 ${ex} ${ey}" fill="none" stroke="${color}" stroke-width="9" stroke-linecap="round"/>
+        <text x="${cx}" y="${
+          cy + 4
+        }" text-anchor="middle" font-size="19" font-weight="700" fill="${color}" font-family="-apple-system,sans-serif">${score}</text>
+      </svg>`;
+      }
+
+      function lineChart(data, max) {
+        const width = 500,
+          height = 180,
+          padding = 30;
+        const cw = width - padding * 2,
+          ch = height - padding * 2;
+        if (data.length === 0) return '';
+
+        const points = data.map((d, i) => {
+          const x = padding + (i / (data.length - 1 || 1)) * cw;
+          const y = padding + ch - (d.count / max) * ch;
+          return { x, y, count: d.count, key: d.key };
+        });
+
+        let pathD = points
+          .map(
+            (p, i) =>
+              `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`
+          )
+          .join(' ');
+
+        return `
+        <svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+          <defs>
+            <linearGradient id="grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.2"/>
+              <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0.01"/>
+            </linearGradient>
+          </defs>
+          <line x1="${padding}" y1="${padding + ch / 2}" x2="${
+          width - padding
+        }" y2="${
+          padding + ch / 2
+        }" stroke="#f1f5f9" stroke-width="1" stroke-dasharray="4"/>
+          <path d="${pathD} L ${points[points.length - 1].x} ${
+          height - padding
+        } L ${points[0].x} ${
+          height - padding
+        } Z" fill="url(#grad)" stroke="none"/>
+          <path d="${pathD}" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${points
+            .map(
+              (p) =>
+                `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(
+                  1
+                )}" r="3" fill="#3b82f6" stroke="#fff" stroke-width="2"/>`
+            )
+            .join('')}
+          ${points
+            .map((p, i) => {
+              if (
+                i % Math.max(1, Math.floor(data.length / 5)) === 0 ||
+                i === data.length - 1
+              ) {
+                const [y, m] = p.key.split('-');
+                return `<text x="${p.x.toFixed(1)}" y="${
+                  height - 8
+                }" text-anchor="middle" font-size="10" fill="#94a3b8">T${parseInt(
+                  m
+                )}/${y.slice(2)}</text>`;
+              }
+              return '';
+            })
+            .join('')}
+        </svg>
+      `;
+      }
+
+      function render(d) {
+        const subParts = [];
+        if (d.month && d.year) subParts.push(`Tháng ${d.month}/${d.year}`);
+        else if (d.month) subParts.push(`Tháng ${d.month} (tất cả năm)`);
+        else if (d.year) subParts.push(`Năm ${d.year}`);
+        if (d.country)
+          subParts.push(
+            d.country.charAt(0).toUpperCase() + d.country.slice(1)
+          );
+        const subLine =
+          subParts.join(' · ') || 'Tất cả thời gian · Tất cả quốc gia';
+
+        let trendClass =
+          d.trendDirection === 'up'
+            ? 'up'
+            : d.trendDirection === 'down'
+            ? 'down'
+            : 'neutral';
+        let trendSign = d.momPercent >= 0 ? '+' : '';
+
+        const html = `
+      <div class="titlebar">
+        <div>
+          <div class="tb-kw">${esc(
+            document.getElementById('kw').value.trim()
+          )}</div>
+          <div class="tb-sub">${esc(subLine)}</div>
+        </div>
+        <div class="tb-tags">
+          <span class="tb-tag" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe">${esc(
+            d.cat
+          )}</span>
+          <span class="tb-tag" style="background:#f8fafc;color:#475569;border-color:#e2e8f0">${d.totalKw.toLocaleString()} Công việc tuyển dụng khớp từ khóa</span>
+        </div>
+      </div>
+      <!-- ── TREND ANALYSIS ── -->
+      <div class="card">
+        <div class="slabel">Biến động nhu cầu theo thời gian</div>
+        <div class="trend-highlight ${trendClass}">
+          <span>${trendSign}${d.momPercent}% so với tháng trước</span>
+        </div>
+        <div class="chart-container">
+          ${lineChart(d.trendData, d.maxCount)}
+        </div>
+        <div class="trend-stats">
+          <div class="trend-stat">
+            <b>${d.avgCount.toFixed(0)}</b>
+            Trung bình / tháng
+          </div>
+          <div class="trend-stat">
+            <b>${d.avgMonthlyChange >= 0 ? '+' : ''}${d.avgMonthlyChange.toFixed(
+              0
+            )}</b>
+            Thay đổi trung bình / tháng
+          </div>
+        </div>
+        <div style="font-size:10px;color:#94a3b8;margin-top:8px;padding-top:8px;border-top:1px solid #f1f5f9">
+          Xu hướng: ${
+            d.trendDirection === 'up'
+              ? '📈 Tăng trưởng'
+              : d.trendDirection === 'down'
+              ? '📉 Giảm sút'
+              : '➡️ Ổn định'
+          } · 
+          Cao nhất: ${d.maxCount} công việc · Thấp nhất: ${Math.min(
+          ...d.trendData.map((x) => x.count)
+        )} công việc
+        </div>
+      </div>
+      <!-- ── Nhu cầu + Độ khó ── -->
+      <div class="two-col">
+        <div class="card">
+          <div class="slabel">Nhu cầu thị trường</div>
+          <div class="demand-val" style="color:${d.demandColor}">${d.demand}</div>
+          <div class="demand-sub">${d.totalKw.toLocaleString()} Công việc · chỉ số ${
+          d.demandScore
+        }/100</div>
+        </div>
+        <div class="card">
+          <div class="slabel">Độ khó tuyển dụng</div>
+          <div class="gauge-wrap">
+            ${gauge(d.diff, d.diffColor)}
+            <div>
+              <div class="gauge-diff" style="color:${d.diffColor}">${
+              d.diffLabel
+            }</div>
+              <div class="gauge-hint">${
+                d.diff <= 33
+                  ? 'Nguồn ứng viên dồi dào'
+                  : d.diff <= 66
+                  ? 'Cần chiến lược tuyển dụng công việc rõ'
+                  : 'Chuyên môn cao, khan hiếm'
+              }</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ── Top thị trường + Top cấp bậc + Top loại hình ── -->
+      <div class="two-col">
+        <div class="card">
+          <div class="slabel">Thị trường tuyển dụng</div>
+          ${
+            d.topCtry.length
+              ? barRows(d.topCtry, d.maxCtry, '#2563eb')
+              : '<div style="font-size:11px;color:#94a3b8">Không đủ dữ liệu</div>'
+          }
+        </div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <div class="card">
+            <div class="slabel">Cấp bậc công việc</div>
+            ${
+              d.topLevels.length
+                ? barRows(d.topLevels, d.maxLv, '#64748b')
+                : '<div style="font-size:11px;color:#94a3b8">Không đủ dữ liệu</div>'
+            }
+          </div>
+          <div class="card">
+            <div class="slabel">Loại hình công việc</div>
+            ${
+              d.topTypes.length
+                ? barRows(d.topTypes, d.maxTp, '#94a3b8')
+                : '<div style="font-size:11px;color:#94a3b8">Không đủ dữ liệu</div>'
+            }
+          </div>
+        </div>
+      </div>`;
+        document.getElementById('empty').style.display = 'none';
+        const res = document.getElementById('results');
+        res.style.display = 'flex';
+        res.innerHTML = html;
+        res.classList.remove('fadein');
+        void res.offsetWidth;
+        res.classList.add('fadein');
+      }
+
+      function updateBtn() {
+        if (!READY) return;
+        const btn = document.getElementById('btn');
+        btn.disabled = !document.getElementById('kw').value.trim();
+        btn.textContent = btn.disabled
+          ? 'Nhập từ khóa để phân tích'
+          : 'Phân tích';
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        [
+          'Sales Manager',
+          'Data Engineer',
+          'HR Manager',
+          'Marketing Lead',
+          'Business Development Manager',
+          'Account Manager',
+          'Product Manager',
+          'Operations Manager',
+        ].forEach((t) => {
+          const b = document.createElement('button');
+          b.className = 'pick';
+          b.textContent = t;
+          b.onclick = () => {
+            document.getElementById('kw').value = t;
+            updateBtn();
+          };
+          document.getElementById('picks').appendChild(b);
+        });
+        document.getElementById('kw').addEventListener('input', updateBtn);
+        document.getElementById('kw').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') runPredict();
+        });
+      });
+    </script>
+  </body>
+</html>
